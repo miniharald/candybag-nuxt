@@ -1,0 +1,56 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+/generated/prisma
+
+# Prevent recreation of removed empty files
+server/api/user/points.ts
+server/api/user/settings.ts
+server/api/user/[email].ts
+server/api/wordGroups.ts
+server/api/game-categories.get.ts
+composables/useAuth.ts
+utils/auth.ts
+server/services/userCreateService.ts
+server/services/userPointsService.ts
+server/services/userSettingsService.ts
+pages/demo.vue
+check-*.ts
+test-*.ts
+
+# Prevent recreation of removed legacy files
+server/api/user/points.ts
+server/api/user/settings.ts
+server/api/user/[email].ts
+server/api/wordGroups.ts
+server/api/game-categories.get.ts
+server/services/userCreateService.ts
+server/services/userPointsService.ts
+server/services/userSettingsService.ts
+composables/useAuth.ts
+utils/auth.ts
+pages/demo.vue
+check-*.ts
+test-*.ts

@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id
+  email       String   @unique
+  username    String
+  avatar      Int      @default(1)
+  points      Point[]
+  gamePoints  GamePoint[]
+  gameSettings UserGameSetting[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@map("candybag_user")
+}
+
+model Point {
+  id        Int       @id @default(autoincrement())
+  user      User      @relation(fields: [userId], references: [id])
+  userId    String
+  category  GameCategory @relation(fields: [categoryId], references: [id])
+  categoryId Int
+  level     Int
+  value     Int       @default(0)
+  @@map("candybag_point")
+}
+
+model GameCategory {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique // 'spelling', 'math', 'reading', 'english'
+  displayName String            // 'Stavning', 'Matte', 'Läsning', 'Engelska'
+  icon      String              // 'mdi:spellcheck', 'mdi:calculator', etc.
+  isActive  Boolean  @default(true)
+  points    Point[]
+  userSettings UserGameSetting[]
+  games     Game[]    // Add relation to games
+  createdAt DateTime @default(now())
+  @@map("candybag_game_category")
+}
+
+model Game {
+  id          Int          @id @default(autoincrement())
+  identifier  String       @unique // 'spell', 'hangman', 'hunt', etc.
+  name        String                // 'Bokstavera', 'Hänga gubbe', etc.
+  description String                // Game description
+  icon        String                // 'mdi:spellcheck', 'mdi:hangouts', etc.
+  route       String                // '/games/spelling/spell', '/games/math/hunt', etc.
+  category    GameCategory @relation(fields: [categoryId], references: [id])
+  categoryId  Int
+  gamePoints  GamePoint[]           // Relation to game-specific points
+  isActive    Boolean      @default(true)
+  sortOrder   Int          @default(0) // For ordering games within a category
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  @@map("candybag_game")
+}
+
+model GamePoint {
+  id         Int      @id @default(autoincrement())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String
+  game       Game     @relation(fields: [gameId], references: [id])
+  gameId     Int
+  level      Int      // 1, 2, or 3
+  value      Int      @default(0)
+  lastPlayed DateTime @default(now())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  @@unique([userId, gameId, level])
+  @@map("candybag_game_point")
+}
+
+model UserGameSetting {
+  id         Int      @id @default(autoincrement())
+  user       User     @relation(fields: [userId], references: [id])
+  userId     String
+  category   GameCategory @relation(fields: [categoryId], references: [id])
+  categoryId Int
+  level      Int      @default(1)
+  @@unique([userId, categoryId])
+  @@map("candybag_user_game_setting")
+}
+
+enum PointType {
+  spelling
+  math
+}
+
+model WordGroup {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  words     Word[]
+  @@map("candybag_wordgroup")
+}
+
+model Word {
+  id        Int      @id @default(autoincrement())
+  word      String
+  ref       String
+  groupId   Int
+  group     WordGroup @relation(fields: [groupId], references: [id])
+  level     Int
+  help      String?
+  hasImage  Boolean  @default(true)
+  @@map("candybag_object_word")
+}
+
+model GameProblem {
+  id          String    @id
+  nr1         Int
+  nr2         Int
+  operation   String
+  answer      Int
+  gameType    String
+  createdAt   DateTime  @default(now())
+  expiresAt   DateTime
+  
+  @@index([expiresAt])
+  @@map("candybag_game_problem")
+}

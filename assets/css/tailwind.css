@@ -1,0 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Permanent+Marker&family=Voltaire&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

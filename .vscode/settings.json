@@ -1,0 +1,19 @@
+{
+  "typescript.suggest.autoImports": false,
+  "typescript.preferences.includePackageJsonAutoImports": "off",
+  "typescript.suggest.includeCompletionsForModuleExports": false,
+  "typescript.suggest.enabled": false,
+  "files.associations": {
+    "**/server/utils/auth.ts": "plaintext"
+  },
+  "files.watcherExclude": {
+    "**/.nuxt/**": true,
+    "**/node_modules/**": true,
+    "**/check-*.ts": true,
+    "**/test-*.ts": true
+  },
+  "files.exclude": {
+    "**/check-*.ts": true,
+    "**/test-*.ts": true
+  }
+}
